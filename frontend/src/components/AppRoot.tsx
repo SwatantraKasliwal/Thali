@@ -7,9 +7,8 @@ import OnboardingView from '@/components/auth/OnboardingView';
 import AppShell from '@/components/layout/AppShell';
 import Footer from '@/components/ui/Footer';
 import Logo from '@/components/ui/Logo';
-import WeightPrompt from '@/components/weight/WeightPrompt';
 import UpdatePrompt from '@/components/system/UpdatePrompt';
-import ReleaseNotes from '@/components/system/ReleaseNotes';
+import Moved from '@/components/system/Moved';
 
 // Long enough for the logo to draw itself once; measured from navigation
 // start, so a slow boot never adds extra wait on top.
@@ -53,7 +52,6 @@ export default function AppRoot() {
   // Mount the app as the splash starts to fade, so its entrance animation is
   // what the user actually sees (data is already loading in the providers).
   let content: React.ReactNode = null;
-  let inApp = false;
   if (!ready || splash === 'show') {
     content = null;
   } else if (!user) {
@@ -62,18 +60,18 @@ export default function AppRoot() {
     content = <OnboardingView />;
   } else {
     content = <AppShell />;
-    inApp = true;
   }
 
   return (
     <>
-      {content}
+      {/* Still visible behind the notice, but out of reach. */}
+      <div inert>
+        {content}
+        <Footer />
+      </div>
       {splash !== 'gone' && <Splash leaving={splash === 'leaving'} />}
-      {inApp && <WeightPrompt />}
-      <Footer />
-      {/* "New version ready" nudge, then the what's-new summary after the reload. */}
+      {splash === 'gone' && <Moved email={user?.email} />}
       <UpdatePrompt />
-      <ReleaseNotes />
     </>
   );
 }

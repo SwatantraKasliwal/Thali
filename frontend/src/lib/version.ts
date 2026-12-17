@@ -1,6 +1,6 @@
 // Bumped on every release. Footer shows it, and the release-notes popup fires
 // once per device whenever the stored version no longer matches this one.
-export const APP_VERSION = 'SK-V4.3.0';
+export const APP_VERSION = 'SK-V4.4.0';
 
 export interface Release {
   version: string;
@@ -31,6 +31,11 @@ const V4_SERIES: string[] = [
 // story of the version 4 series (newest changes first) rather than just the
 // last patch.
 export const RELEASES: Release[] = [
+  {
+    version: 'SK-V4.4.0',
+    title: 'Thali is now Koku',
+    notes: ['All services moved to https://koku-life.vercel.app. Sign in there with the same email.'],
+  },
   {
     version: 'SK-V4.3.0',
     title: "What's new in version 4.3",
